@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <AssemblyName>PotionBottleMould</AssemblyName>
+    <RootNamespace>PotionBottleMould</RootNamespace>
+    <Version>1.0.0</Version>
+    <DefineConstants>QUEST</DefineConstants>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <NoWarn>$(NoWarn);CS0105</NoWarn>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <LemonNet8 Condition="'$(LemonNet8)' == ''">..\lemon\net8</LemonNet8>
+    <LemonProxies Condition="'$(LemonProxies)' == ''">..\lemon\Il2CppAssemblies</LemonProxies>
+    <QuestLib Condition="'$(QuestLib)' == ''">..\lib</QuestLib>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\src\**\*.cs" />
+    <Compile Include="QuestNames.cs" />
+    <EmbeddedResource Include="..\res\android\!potionbottlemould" LogicalName="PotionBottleMould.Resources.!potionbottlemould" />
+    <Reference Include="$(QuestLib)\SyncLib.dll" Private="false" />
+    <Reference Include="$(QuestLib)\MateriaLib-Quest.dll" Private="false" />
+    <Reference Include="$(QuestLib)\CustomRecipesAPI.dll" Private="false" />
+    <Reference Include="$(QuestLib)\CGNiksCustomResources.dll" Private="false" />
+    <Reference Include="$(LemonNet8)\MelonLoader.dll;$(LemonNet8)\0Harmony.dll;$(LemonNet8)\Il2CppInterop.Runtime.dll;$(LemonNet8)\Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(LemonProxies)\*.dll" Private="false" />
+  </ItemGroup>
+</Project>
